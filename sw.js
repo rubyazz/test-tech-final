@@ -16,6 +16,16 @@ function getApi(version) {
   return apiCache[version];
 }
 
+// Бірінші жүктеуден кейін-ақ ашық беттерді басқаруды алу (өйткені бет
+// SW тіркелгенге дейін жүктелген болуы мүмкін)
+self.addEventListener('install', function () {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(self.clients.claim());
+});
+
 self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
