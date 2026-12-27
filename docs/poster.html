@@ -1,0 +1,394 @@
+<!--
+  RESTLab A1 poster (594 x 841 mm, vertical).
+  Print: open this file in a browser, Ctrl+P, paper A1, margins: None,
+  background graphics: ON, save as PDF.
+-->
+<meta charset="utf-8">
+<title>RESTLab A1 постер</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A1 print poster for the RESTLab exam project: REST API testing course work by Abduvalov Yersultan and Sovetaly Daniyar. Poster shows relevance, goal, methods, architecture, experiment results (v1.0 12/14 vs v1.1 14/14), defects DEF-01 and DEF-02, conclusions, participant contributions, QR codes and the grading sheet. Print at A1, portrait, no margins.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  /* Poster tokens: white paper, ink navy, indigo/teal accents matching the site */
+  :root {
+    --paper: #ffffff;
+    --ink: #1c2237;
+    --muted: #565e7c;
+    --panel: #f3f4fa;
+    --edge: #d9dcec;
+    --indigo: #4f43c9;
+    --indigo-deep: #3a339e;
+    --teal: #0e9484;
+    --good: #0f9d6a;
+    --fail: #cf4444;
+    --warn: #b45309;
+    --band: #1a2038;
+    --band-ink: #f2f4ff;
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: #e8e9f1;
+    color: var(--ink);
+    font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.42;
+  }
+  /* screen-only fitting stage; print resets it below */
+  #stage { position: relative; overflow: hidden;
+    padding: max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px)); }
+  #poster {
+    width: 594mm; height: 841mm;
+    background: var(--paper);
+    transform-origin: top left;
+    position: absolute; left: 0;
+    display: flex; flex-direction: column;
+    padding: 11mm 13mm 9mm;
+    box-sizing: border-box;
+  }
+  .screen-hint {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    padding: 10px max(16px, env(safe-area-inset-left, 0px));
+    background: var(--band); color: var(--band-ink);
+    font: 13px/1.4 'Manrope', system-ui, sans-serif; text-align: center;
+  }
+  @media print {
+    body { background: #fff; }
+    .screen-hint { display: none; }
+    #stage { padding: 0; overflow: visible; height: auto !important; }
+    #poster { position: static; left: auto; transform: none !important; }
+    @page { size: 594mm 841mm; margin: 0; }
+  }
+  /* ---- header + hero ---- */
+  .p-head { display: flex; justify-content: space-between; align-items: center; gap: 10mm; }
+  .uni { font-size: 15pt; font-weight: 800; letter-spacing: .06em; }
+  .course { font-size: 11.5pt; color: var(--muted); margin-top: 1.5mm; }
+  .brand { font-size: 19pt; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .brand b { color: var(--teal); font-weight: 800; }
+  .hero { margin-top: 9mm; }
+  .hero h1 { font-size: 58pt; line-height: 1.04; margin: 0 0 5mm; letter-spacing: -0.01em; }
+  .hero h1 span { color: var(--indigo); }
+  .hero-sub { font-size: 16pt; color: var(--ink); max-width: 480mm; margin: 0; }
+  .band { margin-top: 7mm; background: var(--band); color: var(--band-ink);
+    border-radius: 4mm; padding: 5mm 8mm; font-size: 14pt; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center; gap: 8mm; }
+  .band .who b { color: #9deddc; }
+  /* ---- three intro blocks ---- */
+  .intro3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; margin-top: 8mm; }
+  .intro3 > div { background: var(--panel); border-radius: 4mm; padding: 6mm 7mm; }
+  .intro3 h3 { font-size: 15.5pt; margin: 0 0 3mm; }
+  .intro3 h3::after { content: ""; display: block; width: 14mm; height: 1.6mm;
+    background: var(--teal); border-radius: 1mm; margin-top: 2mm; }
+  .intro3 p { font-size: 12.5pt; margin: 0; color: var(--ink); }
+  /* ---- architecture ---- */
+  .sec-title { font-size: 17pt; font-weight: 800; margin: 9mm 0 4mm; display: flex; align-items: center; gap: 4mm; }
+  .sec-title::before { content: ""; width: 4mm; height: 4mm; border-radius: 1.2mm; background: var(--indigo); }
+  .arch { display: flex; align-items: stretch; gap: 4mm; }
+  .arch .box { flex: 1; border: 0.6mm solid var(--edge); background: var(--panel);
+    border-radius: 3.5mm; padding: 4.5mm 5mm; text-align: center; font-size: 12.5pt; font-weight: 700; }
+  .arch .box small { display: block; font-size: 10.5pt; font-weight: 400; color: var(--muted); margin-top: 1.5mm; }
+  .arch .arrow { align-self: center; text-align: center; font-size: 11pt; color: var(--teal); font-weight: 700; min-width: 26mm; }
+  .arch-note { font-size: 11pt; color: var(--muted); margin: 3mm 0 0; }
+  /* ---- experiment ---- */
+  .exp { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .exp .card { border: 0.6mm solid var(--edge); border-radius: 4mm; padding: 5.5mm 6.5mm; }
+  .exp h4 { font-size: 14.5pt; margin: 0 0 3mm; }
+  .exp p { font-size: 12pt; margin: 0 0 3.5mm; }
+  .term { background: #141a2e; color: #d6ddff; border-radius: 3mm; padding: 4mm 5mm;
+    font-family: 'JetBrains Mono', monospace; font-size: 10pt; line-height: 1.5; white-space: pre; }
+  .term .ok { color: #5adf9f; } .term .no { color: #ff8f8f; }
+  .board { margin-top: 1mm; }
+  .brow { display: grid; grid-template-columns: 16mm 1fr 17mm 20mm; gap: 3.5mm;
+    align-items: center; padding: 2.2mm 0; font-size: 12pt; font-weight: 700; }
+  .brow + .brow { border-top: 0.4mm solid var(--edge); }
+  .cells { display: flex; gap: 1.6mm; }
+  .cell { flex: 1; height: 7mm; border-radius: 1.4mm; background: #e3e5f2; }
+  .cell.p { background: var(--good); } .cell.f { background: var(--fail); }
+  .bpct { text-align: right; color: var(--indigo-deep); }
+  /* ---- tables ---- */
+  table.mt { width: 100%; border-collapse: collapse; font-size: 11.5pt; }
+  table.mt th { text-align: left; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--muted); padding: 1.8mm 2.5mm; border-bottom: 0.5mm solid var(--edge); }
+  table.mt td { padding: 1.8mm 2.5mm; border-bottom: 0.4mm solid var(--panel); }
+  table.mt tr:last-child td { border-bottom: 0; }
+  .good { color: var(--good); font-weight: 700; } .warn { color: var(--warn); font-weight: 700; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  /* ---- defects ---- */
+  .def2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .def { border-left: 1.8mm solid var(--fail); background: var(--panel); border-radius: 0 3.5mm 3.5mm 0; padding: 4.5mm 6mm; }
+  .def .did { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--fail); font-size: 12.5pt; }
+  .def .dsev { display: inline-block; margin-left: 3mm; font-size: 10pt; font-weight: 700;
+    color: var(--warn); border: 0.4mm solid var(--warn); border-radius: 6mm; padding: 0.6mm 3.5mm; }
+  .def .dfix { display: inline-block; margin-left: 3mm; font-size: 10pt; font-weight: 700;
+    color: var(--good); border: 0.4mm solid var(--good); border-radius: 6mm; padding: 0.6mm 3.5mm; }
+  .def h4 { font-size: 12.8pt; margin: 2mm 0; }
+  .def p { font-size: 11pt; margin: 0; color: var(--ink); }
+  /* ---- conclusion / contribution ---- */
+  .cc { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6mm; }
+  .concl { background: var(--band); color: var(--band-ink); border-radius: 4mm; padding: 5.5mm 7mm; }
+  .concl h4 { font-size: 14.5pt; margin: 0 0 2.5mm; color: #9deddc; }
+  .concl p { font-size: 12pt; margin: 0; }
+  .contrib h4 { font-size: 14.5pt; margin: 0 0 3mm; }
+  .contrib p { font-size: 11.5pt; margin: 0 0 3mm; }
+  .contrib b { color: var(--indigo-deep); }
+  /* ---- QR + sources ---- */
+  .qr-row { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 6mm; align-items: center; }
+  .qr-box { text-align: center; }
+  .qr-box .qr { width: 34mm; height: 34mm; margin: 0 auto; padding: 2.5mm; background: #fff;
+    border: 0.6mm solid var(--edge); border-radius: 3mm; box-sizing: content-box; }
+  .qr-box .qr img, .qr-box .qr canvas { width: 34mm !important; height: 34mm !important; }
+  .qr-box .ql { font-size: 11.5pt; font-weight: 700; margin-top: 2mm; }
+  .qr-box .qs { font-size: 9.5pt; color: var(--muted); }
+  .srcs h4 { font-size: 13pt; margin: 0 0 2mm; }
+  .srcs ul { margin: 0; padding-left: 5mm; font-size: 10.5pt; color: var(--ink); }
+  .srcs li { margin: 1mm 0; }
+  /* ---- grading sheet (обязателен внизу постера) ---- */
+  .grade { margin-top: auto; border-top: 1mm solid var(--ink); padding-top: 4.5mm; }
+  .grade-head { font-size: 14pt; font-weight: 800; margin-bottom: 3.5mm; }
+  .grade-grid { display: grid; grid-template-columns: 1.25fr 1.1fr 1.05fr; gap: 7mm; }
+  .grade h5 { font-size: 11.5pt; margin: 0 0 2mm; }
+  table.gt { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  table.gt th, table.gt td { border: 0.4mm solid var(--edge); padding: 1.6mm 2.2mm; text-align: left; }
+  table.gt th { background: var(--panel); font-size: 9pt; text-transform: uppercase; letter-spacing: .04em; }
+  table.gt td.num, table.gt th.num { text-align: center; width: 12mm; }
+  table.gt td.total { font-weight: 800; }
+  .sig { margin-top: 3.5mm; font-size: 10.5pt; display: flex; gap: 12mm; color: var(--ink); }
+  .sig span::after { content: " ______________________"; letter-spacing: -0.05em; }
+  .foot { margin-top: 3.5mm; font-size: 9.5pt; color: var(--muted); }
+</style>
+
+<div id="stage">
+<div id="poster">
+
+  <div class="p-head">
+    <div>
+      <div class="uni">АСТАНА ХАЛЫҚАРАЛЫҚ УНИВЕРСИТЕТІ</div>
+      <div class="course">Бағдарламалық қамтамасыз етуді тестілеу технологиясы</div>
+    </div>
+    <div class="brand">⬡ REST<b>Lab</b></div>
+  </div>
+
+  <div class="hero">
+    <h1>REST API <span>тестілеу</span></h1>
+    <p class="hero-sub">Браузерде жұмыс істейтін нақты REST API-ді <b>14 тест-кейс</b> бойынша
+      тексердік: қолмен тестілеу алаңында да, автоматтандырылған тесттермен де</p>
+  </div>
+
+  <div class="band">
+    <div class="who">ВТиПО 24-А &nbsp;·&nbsp; <b>Абдувалов Ерсултан</b>, <b>Советалы Данияр</b></div>
+    <div>Оқытушы: Марденов Ерік Маратұлы</div>
+  </div>
+
+  <div class="intro3">
+    <div>
+      <h3>Өзектілігі</h3>
+      <p>Заманауи қосымшалардың көп бөлігі REST API арқылы байланысады. Бір қате мәртебе коды
+        немесе шекаралық мәнді қабылдамау — фронтенд пен мобильді клиенттің жұмысын бұзады.
+        API тестілеу клиент шықпай-ақ бизнес-логика ақауларын ерте анықтайды.</p>
+    </div>
+    <div>
+      <h3>Мақсаты</h3>
+      <p>Оқу REST API-ді талаптар бойынша тексеру: тест жоспары мен 14 тест-кейс құру,
+        оң және теріс сценарийлерді орындау, барлық сценарийді автоматтандыру,
+        сапа метрикаларын есептеу және табылған ақауларды тіркеу.</p>
+    </div>
+    <div>
+      <h3>Әдістері</h3>
+      <p>Эквиваленттік класс (жарамды/жарамсыз email), <b>шекаралық мәндер</b>
+        (age = 17, 18, 65, 66), CRUD толық циклі, HTTP мәртебе кодтарының семантикасын
+        тексеру (200, 201, 204, 400, 404, 409, 422).</p>
+    </div>
+  </div>
+
+  <div class="sec-title">Архитектура және іске асыру</div>
+  <div class="arch">
+    <div class="box">Браузер (бет)<small>Playground + тест-раннер</small></div>
+    <div class="arrow">fetch()<br>/api/*</div>
+    <div class="box" style="border-color: var(--indigo); border-width: 0.9mm;">Service Worker<small>REST API сервері (v1.0 / v1.1)</small></div>
+    <div class="arrow">JSON + HTTP<br>200…422</div>
+    <div class="box">Жауапты өңдеу<small>мәртебе, уақыт, метрикалар</small></div>
+  </div>
+  <p class="arch-note">API логикасы (api.js) Service Worker мен бетте ортақ — серверсіз, таза браузерде жұмыс істейді.
+    x-api-version таңбасы арқылы ақаулары бар v1.0 мен түзетілген v1.1 нұсқалары салыстырылады.</p>
+
+  <div class="sec-title">Эксперимент: қолмен және автоматтандырылған тестілеу</div>
+  <div class="exp">
+    <div class="card">
+      <h4>Қолмен тестілеу</h4>
+      <p>Postman үлгісіндегі алаңда әдіс, эндпоинт және JSON-денені қолмен құрамыз.
+        Тестілеуші жауапты бағалайды: мәртебе коды, header, дене. 14 сценарий қолмен
+        <b>≈25 минут</b> уақыт алады және адами қатеге бейім.</p>
+      <div class="term">PUT /api/users/3   { "age": 18 }
+
+<span class="ok">HTTP/1.1 422</span>  (v1.0 — ақау)
+{
+  "error": "Age must be an integer
+   between 19 and 65"
+}
+
+<span class="ok">HTTP/1.1 200</span>  (v1.1 — дұрыс)
+{ "id": 3, "age": 18, ... }</div>
+    </div>
+    <div class="card">
+      <h4>Автоматтандырылған тестілеу</h4>
+      <p>Барлық 14 сценарий JavaScript-пен автоматтандырылды: толық сюит <b>≈1,7 секунд</b>,
+        әр өзгерістен кейін қайта жегіледі. Тесттер спецификация бойынша дұрыс мінез-құлықты
+        күтеді, сондықтан v1.0 нұсқасында екі ақау ашылады.</p>
+      <div class="board">
+        <div class="brow"><span class="mono">v1.0</span>
+          <span class="cells"><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell f"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell f"></span><span class="cell p"></span></span>
+          <span class="mono">12/14</span><span class="bpct mono">85,7%</span></div>
+        <div class="brow"><span class="mono">v1.1</span>
+          <span class="cells"><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></span>
+          <span class="mono">14/14</span><span class="bpct mono">100%</span></div>
+      </div>
+      <table class="mt">
+        <thead><tr><th>Көрсеткіш</th><th>Қолмен</th><th>Автоматты</th></tr></thead>
+        <tbody>
+          <tr><td>14 сценарий уақыты</td><td>≈25 мин</td><td class="good mono">≈1,7 с</td></tr>
+          <tr><td>Қайталанғыштық</td><td>адами қатеге бейім</td><td class="good">әрқашан бірдей</td></tr>
+          <tr><td>Регрессия</td><td>қайта ≈25 мин</td><td class="good mono">1 батырма</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-title">Метрикалар және ақаулар</div>
+  <div class="exp">
+    <div class="card">
+      <h4>Сапа метрикалары</h4>
+      <table class="mt">
+        <thead><tr><th>Нұсқа</th><th>Өтті</th><th>PASS %</th><th>Ақаулар</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">v1.0</td><td>12/14</td><td class="warn mono">85,7%</td><td>2 (DEF-01, DEF-02)</td></tr>
+          <tr><td class="mono">v1.1</td><td>14/14</td><td class="good mono">100%</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 3mm;">Defect density: 2 ақау / 5 эндпоинт = <b>0,4</b> (v1.0) ·
+        Requirement coverage: әр талап кемінде бір тестпен қамтылған — <b>100%</b> ·
+        Орташа жауап уақыты: <b>≈126 мс</b>.</p>
+    </div>
+    <div class="card">
+      <h4>Табылған және тіркелген ақаулар</h4>
+      <div class="def" style="margin-bottom: 4mm;">
+        <span class="did">DEF-01</span><span class="dsev">Ауыр</span><span class="dfix">Түзетілді (v1.1)</span>
+        <h4>Шекаралық ақау: age = 18 қабылданбайды</h4>
+        <p>PUT /api/users/3, age: 18 → 422 «Age must be between 19 and 65». Талап бойынша
+          диапазон 18–65; шекара қате жазылған. TC-09 арқылы табылды.</p>
+      </div>
+      <div class="def">
+        <span class="did">DEF-02</span><span class="dsev">Орташа</span><span class="dfix">Түзетілді (v1.1)</span>
+        <h4>Email-дегі «+» таңбасы қабылданбайды</h4>
+        <p>POST /api/users, email: user+tag@demo.kz → 422 «Invalid email format».
+          RFC 5322 бойынша «+» жарамды таңба. TC-13 арқылы табылды.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cc" style="margin-top: 4mm;">
+    <div class="concl">
+      <h4>Қорытынды</h4>
+      <p>Екі ақау да <b>теріс және шекаралық сценарийлер</b> арқылы табылды: тек оң тесттермен
+        олар ашылмаған болар еді. Ақаулар түзетілген соң (v1.1) 14 тесттің барлығы өтті.
+        Автоматтандыру регрессияны 25 минуттан ~2 секундқа қысқартты — толық CRUD циклі (TC-14)
+        ресурстардың бүтіндігін де тексереді.</p>
+    </div>
+    <div class="contrib">
+      <h4>Қатысушылардың үлесі</h4>
+      <p><b>Абдувалов Ерсултан</b> — REST API серверін (Service Worker) әзірледі,
+        14 автотест жазды, метрикаларды есептеді.</p>
+      <p><b>Советалы Данияр</b> — талаптар мен тест жоспарын құрастырды, API-ді
+        қолмен тексеріп, ақауларды тіркеді, қорытынды талдау жасады.</p>
+    </div>
+  </div>
+
+  <div class="sec-title">Материалдар</div>
+  <div class="qr-row">
+    <div class="srcs">
+      <h4>Дереккөздер</h4>
+      <ul>
+        <li>MDN Web Docs — HTTP статус кодтары, Fetch API, Service Worker API</li>
+        <li>ISTQB CTFL Syllabus v4.0 — тестілеу әдістері, шекаралық мәндер</li>
+        <li>RFC 9110 — HTTP семантикасы; RFC 5322 — email пішімі</li>
+        <li>Postman Learning Center — API тестілеу тәжірибелері</li>
+      </ul>
+    </div>
+    <div class="qr-box">
+      <div class="qr" id="qr-site"></div>
+      <div class="ql">Сайт</div>
+      <div class="qs">Тестті іске қосу<br>test-tech-final.vercel.app</div>
+    </div>
+    <div class="qr-box">
+      <div class="qr" id="qr-src"></div>
+      <div class="ql">Материалдар</div>
+      <div class="qs">Бастапқы код<br>github.com/rubyazz/test-tech-final</div>
+    </div>
+    <div></div>
+  </div>
+
+  <div class="grade">
+    <div class="grade-head">Бағалау парағы</div>
+    <div class="grade-grid">
+      <div>
+        <h5>Командалық бағалау (60 балл)</h5>
+        <table class="gt">
+          <thead><tr><th>Критерий</th><th class="num">Макс.</th><th class="num">Балл</th></tr></thead>
+          <tbody>
+            <tr><td>Өзектілік және теориялық негіздеме</td><td class="num">10</td><td class="num"></td></tr>
+            <tr><td>Әдістер мен архитектура</td><td class="num">10</td><td class="num"></td></tr>
+            <tr><td>Практикалық іске асыру</td><td class="num">15</td><td class="num"></td></tr>
+            <tr><td>Эксперимент және нәтижелерді талдау</td><td class="num">15</td><td class="num"></td></tr>
+            <tr><td>Постер сапасы және QR материалдары</td><td class="num">10</td><td class="num"></td></tr>
+            <tr><td class="total">Барлығы</td><td class="num total">60</td><td class="num"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h5>Жеке бағалау (40 балл)</h5>
+        <table class="gt">
+          <thead><tr><th>Критерий</th><th class="num">Макс.</th><th class="num">1</th><th class="num">2</th></tr></thead>
+          <tbody>
+            <tr><td>Жеке үлес</td><td class="num">15</td><td></td><td></td></tr>
+            <tr><td>Теориялық білім</td><td class="num">15</td><td></td><td></td></tr>
+            <tr><td>Сұрақтарға жауап</td><td class="num">10</td><td></td><td></td></tr>
+            <tr><td class="total">Барлығы</td><td class="num total">40</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h5>Қорытынды баға (100)</h5>
+        <table class="gt">
+          <thead><tr><th>Аты-жөні</th><th class="num">60</th><th class="num">40</th><th class="num">100</th></tr></thead>
+          <tbody>
+            <tr><td>1. Абдувалов Ерсултан</td><td></td><td></td><td></td></tr>
+            <tr><td>2. Советалы Данияр</td><td></td><td></td><td></td></tr>
+            <tr><td>3.</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="sig"><span>Күні</span><span>Оқытушының қолы</span></div>
+      </div>
+    </div>
+    <p class="foot">Қорытынды балл = командалық балл + жеке балл. Екі студент болса, үшінші баған толтырылмайды.
+      &nbsp;·&nbsp; Дереккөз: RESTLab жобасының бастапқы коды (index.html, api.js, sw.js, app.js), TC-01–TC-14 тест жоспары, v1.0 және v1.1 нәтижелер журналы.</p>
+  </div>
+
+</div>
+</div>
+
+<div class="screen-hint">Басып шығару: файлды браузерде ашып, Ctrl+P → қағаз A1 → Fields (поля): None → «Фон графикасы» қосулы → PDF сақтау</div>
+
+<script>
+  // QR codes
+  new QRCode(document.getElementById('qr-site'), { text: 'https://test-tech-final.vercel.app', width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+  new QRCode(document.getElementById('qr-src'), { text: 'https://github.com/rubyazz/test-tech-final', width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+
+  // Fit the fixed-size A1 poster to any screen width (print resets the transform)
+  var stage = document.getElementById('stage');
+  var poster = document.getElementById('poster');
+  function fit() {
+    var s = Math.min(1, stage.clientWidth / poster.offsetWidth);
+    poster.style.transform = 'scale(' + s + ')';
+    stage.style.height = poster.offsetHeight * s + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+</script>
