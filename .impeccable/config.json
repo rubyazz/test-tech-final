@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-27T15:23:14.789Z",
+        "reason": "verified numerically: all low-contrast findings on index.html cite backgrounds (#e8e5ff, #eafbf9) that exist in no project file; real contrast is 16.2:1 (body) and 6.7:1 (muted); detector misparses radial-gradient rgba stops as opaque backgrounds"
+      }
+    ]
+  }
+}
