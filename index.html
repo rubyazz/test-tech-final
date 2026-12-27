@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RESTLab — REST API тестілеу</title>
+  <meta name="description" content="Оқу жобасы: браузерде жұмыс істейтін REST API-ді қолмен және 14 автоматтандырылған тест-кейс арқылы тестілеу">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><span class="brand-mark">⬡</span> REST<span>Lab</span></a>
+    <nav class="nav">
+      <a href="#about">Жоба</a>
+      <a href="#playground">Қолмен тестілеу</a>
+      <a href="#plan">Тест жоспары</a>
+      <a href="#runner">Автотесттер</a>
+      <a href="#results">Нәтижелер</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="kicker">Бағдарламалық қамтамасыз етуді тестілеу технологиясы · 4-тақырып</p>
+      <h1>REST API тестілеу</h1>
+      <p class="hero-sub">Браузерде жұмыс істейтін нақты REST API: <b>қолмен тестілеу алаңы</b> және
+        <b>14 автоматтандырылған тест-кейс</b> — оң, теріс және шекаралық сценарийлер.</p>
+      <div class="hero-meta">
+        <div><span class="muted">Орындаған:</span> <b>Абдувалов Ерсултан</b>, <b>Советалы Данияр</b></div>
+        <div><span class="muted">Топ:</span> ВТиПО 24-А &nbsp;·&nbsp; <span class="muted">Оқытушы:</span> Марденов Ерік Маратұлы</div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#runner">Автотесттерді жегу</a>
+        <a class="btn btn-ghost" href="#playground">API-ді қолмен тексеру</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="term-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="mono">GET /api/users/2</span></div>
+      <pre class="term mono">HTTP/1.1 200 OK
+x-api-version: v1.1
+server: RESTLab-ServiceWorker/1.0
+
+{
+  "id": 2,
+  "name": "Данияр Советалы",
+  "email": "daniyar@demo.kz",
+  "age": 21,
+  "role": "user"
+}</pre>
+      <p class="small muted center">API браузердегі Service Worker-де жұмыс істейді — нақты HTTP кодтары, нақты латенттілік.</p>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip-in" id="sw-badge">Service Worker: жүктелуде…</div>
+</section>
+
+<main class="wrap">
+
+  <!-- ЖОБА -->
+  <section id="about" class="section">
+    <div class="cards3">
+      <article class="card">
+        <div class="num">01</div>
+        <h3>Өзектілігі</h3>
+        <p>Заманауи қосымшалардың көп бөлігі REST API арқылы байланысады. API-дің бір қате мәртебе коды
+          немесе шекаралық мәнді қабылдамауы фронтенд пен мобильді клиенттің жұмысын бұзады.
+          API тестілеу — клиент шықпай-ақ бизнес-логиканы ерте анықтау.</p>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h3>Мақсаты</h3>
+        <p>Оқу REST API-ді талаптар бойынша тексеру: тест жоспары мен ≥10 тест-кейс құру,
+          оң және теріс сценарийлерді орындау, ≥3 сценарийді автоматтандыру,
+          сапа метрикаларын есептеу және табылған ақауларды тіркеу.</p>
+      </article>
+      <article class="card">
+        <div class="num">03</div>
+        <h3>Әдістері</h3>
+        <p>Тестілеудің техникалық әдістері: <b>эквиваленттік класс</b> (жарамды/жарамсыз email),
+          <b>шекаралық мәндер</b> (age = 17, 18, 65, 66), <b>CRUD</b> толық циклі,
+          HTTP мәртебе кодтарының семантикасын тексеру (200, 201, 204, 400, 404, 409, 422).</p>
+      </article>
+    </div>
+
+    <article class="card arch">
+      <h3>Архитектура және іске асыру</h3>
+      <div class="arch-flow">
+        <div class="arch-box">Браузер (бет)<br><span class="muted small">Playground + тест-раннер</span></div>
+        <div class="arch-arrow">fetch()<br><span class="mono small">/api/*</span></div>
+        <div class="arch-box accent">Service Worker<br><span class="muted small">REST API сервері (v1.0 / v1.1)</span></div>
+        <div class="arch-arrow">JSON + HTTP<br><span class="mono small">200…422</span></div>
+        <div class="arch-box">Жауапты өңдеу<br><span class="muted small">мәртебе, уақыт, метрикалар</span></div>
+      </div>
+      <p class="muted small">API логикасы (<span class="mono">api.js</span>) Service Worker мен бетте ортақ —
+        серверсіз, ортаңғы ПО сыртында, таза браузерде жұмыс істейді. Нұсқаны ауыстыру арқылы
+        (<span class="mono">x-api-version</span>) ақаулары бар v1.0 мен түзетілген v1.1 салыстырылады.</p>
+    </article>
+  </section>
+
+  <!-- ҚОЛМЕН ТЕСТІЛЕУ -->
+  <section id="playground" class="section">
+    <h2><span class="sec-num">1</span> Қолмен тестілеу <span class="muted h2-sub">— API-ді өз қолыңмен тексер</span></h2>
+    <p class="muted">Postman үлгісіндегі сұраныс құрастырғыш: әдіс, эндпоинт, дене және API нұсқасын таңдап, нақты жауапты көр.</p>
+    <div class="pg-grid">
+      <div class="card pg-form">
+        <div class="pg-row">
+          <select id="pg-method" class="mono">
+            <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option>
+          </select>
+          <input id="pg-path" class="mono" value="/api/users/2" spellcheck="false">
+        </div>
+        <div class="pg-row">
+          <label class="small muted" for="pg-version">API нұсқасы:</label>
+          <select id="pg-version" class="mono">
+            <option value="v1.1" selected>v1.1 (түзетілген)</option>
+            <option value="v1.0">v1.0 (ақаулары бар)</option>
+          </select>
+        </div>
+        <div class="pg-row" id="pg-body-row">
+          <label class="small muted" for="pg-body">Дене (JSON, POST/PUT үшін)</label>
+          <textarea id="pg-body" class="mono" rows="6" spellcheck="false">{
+  "age": 21
+}</textarea>
+        </div>
+        <div class="pg-row presets">
+          <span class="small muted">Дайын сұраныстар:</span>
+          <div id="pg-presets" class="preset-wrap"></div>
+        </div>
+        <button id="pg-send" class="btn btn-primary wide">Жіберу</button>
+      </div>
+      <div class="card pg-out">
+        <div class="out-head">
+          <div id="out-status"><span class="muted small">жауап күтілуде…</span></div>
+          <div id="out-time" class="mono small muted"></div>
+        </div>
+        <div id="out-headers" class="out-headers"></div>
+        <pre id="out-body" class="mono out-body">—</pre>
+      </div>
+    </div>
+    <div class="card history-card">
+      <h3 class="small-h">Сұраныстар тарихы</h3>
+      <div id="pg-history"><p class="muted small">Әлі сұраныс жіберілмеген.</p></div>
+    </div>
+  </section>
+
+  <!-- ТЕСТ ЖОСПАРЫ -->
+  <section id="plan" class="section">
+    <h2><span class="sec-num">2</span> Тест жоспары және тест-кейстер <span class="muted h2-sub">— 14 сценарий</span></h2>
+    <p class="muted">Нысан: оқу REST API «Users». Талаптар: name — ≥2 таңба; email — жарамды пішім (RFC 5322,
+      «+» рұқсат етіледі); age — 18–65 аралығындағы бүтін сан; id — бірегей, сервер тағайындайды;
+      қайталанған email тыйым салынады.</p>
+    <div class="card table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>ID</th><th>Сценарий</th><th>Түрі</th><th>Сұраныс</th><th>Күтілетін</th></tr>
+        </thead>
+        <tbody id="plan-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- АВТОТЕСТТЕР -->
+  <section id="runner" class="section">
+    <h2><span class="sec-num">3</span> Автоматтандырылған тестілеу <span class="muted h2-sub">— 14/14 сценарий автоматтандырылды</span></h2>
+    <p class="muted">Барлық тест-кейс JavaScript-пен автоматтандырылды. Нұсқаны таңдап, жегіңіз:
+      v1.0 нұсқасында екі ақау ашылады (TC-09, TC-13 сәтсіз), v1.1 — барлығы өтеді.</p>
+
+    <div class="run-bar card">
+      <div class="run-versions">
+        <label><input type="radio" name="run-version" value="v1.0"> <span class="mono">v1.0</span> <span class="muted small">(ақаулары бар)</span></label>
+        <label><input type="radio" name="run-version" value="v1.1" checked> <span class="mono">v1.1</span> <span class="muted small">(түзетілген)</span></label>
+      </div>
+      <button id="run-btn" class="btn btn-primary">▶ Барлығын жегу (14 тест)</button>
+    </div>
+
+    <div id="board" class="board card"></div>
+    <div id="run-summary"></div>
+
+    <div class="card table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>ID</th><th>Сценарий</th><th>Сұраныс</th><th>Нәтиже</th><th>Мәлімет</th><th></th></tr>
+        </thead>
+        <tbody id="run-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- НӘТИЖЕЛЕР -->
+  <section id="results" class="section">
+    <h2><span class="sec-num">4</span> Метрикалар, ақаулар және қорытынды</h2>
+
+    <div class="cards2">
+      <div class="card">
+        <h3>Эксперимент нәтижелері</h3>
+        <table class="table compact">
+          <thead><tr><th>Нұсқа</th><th>Өтті</th><th>PASS %</th><th>Ақаулар</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">v1.0</td><td>12/14</td><td class="mono warn">85,7%</td><td>2 (DEF-01, DEF-02)</td></tr>
+            <tr><td class="mono">v1.1</td><td>14/14</td><td class="mono good">100%</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <h3 class="small-h">Қолмен vs автоматты</h3>
+        <table class="table compact">
+          <thead><tr><th>Көрсеткіш</th><th>Қолмен</th><th>Автоматты</th></tr></thead>
+          <tbody>
+            <tr><td>14 сценарийді орындау уақыты</td><td>≈25 мин</td><td class="mono good">≈1 с</td></tr>
+            <tr><td>Қайталанғыштық</td><td>адами қатеге бейім</td><td class="good">әрқашан бірдей</td></tr>
+            <tr><td>Регрессия (қайта жегу)</td><td>қайта 25 мин</td><td class="mono good">1 батырма</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Сапа метрикалары</h3>
+        <ul class="metrics">
+          <li><b>Test pass rate</b> — өткен тесттер саны / барлығы: v1.0 — 85,7%; v1.1 — 100%.</li>
+          <li><b>Defect density</b> — ақаулар саны / эндпоинт саны: 2 / 5 = 0,4 (v1.0).</li>
+          <li><b>Test execution time</b> — толық сюит орындалу уақыты, орташа жауап уақыты раннерде өлшенеді.</li>
+          <li><b>Requirement coverage</b> — әр талап (өріс, шекара, мәртебе коды) кемінде бір тестпен қамтылған: 100%.</li>
+        </ul>
+        <h3 class="small-h">Дереккөздер</h3>
+        <ul class="sources">
+          <li>MDN Web Docs — HTTP статус кодтары, Fetch API, Service Worker API</li>
+          <li>ISTQB CTFL Syllabus v4.0 — тестілеу әдістері, шекаралық мәндер</li>
+          <li>RFC 9110 — HTTP семантикасы; RFC 5322 — email пішімі</li>
+          <li>Postman Learning Center — API тестілеу тәжірибелері</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Ақаулар журналы</h3>
+    <div id="defects-list" class="defects"></div>
+
+    <div class="card conclusion">
+      <h3>Қорытынды</h3>
+      <p>Екі ақау да (DEF-01 — 18 жасты қабылдамау, DEF-02 — email-дегі «+» таңбасы) <b>теріс және шекаралық
+        сценарийлер</b> арқылы табылды: оң сценарийлермен қатар теріс тесттер болмағанда, ақаулар ашылмаған болар еді.
+        Ақаулар түзетілген соң (v1.1) 14 тесттің барлығы өтті. Автоматтандыру регрессияны 25 минуттан ~1 секундқа
+        қысқартты — әр өзгерістен кейін сюитті қайта жегуге болады. Толық CRUD циклі (TC-14) ресурстардың
+        күйін бүтіндіктегі тексереді.</p>
+    </div>
+
+    <div class="cards2">
+      <div class="card">
+        <h3>Қатысушылардың үлесі</h3>
+        <p><b>Абдувалов Ерсултан</b> — REST API серверін (Service Worker) әзірледі, 14 автотест жазды, метрикаларды есептеді.</p>
+        <p><b>Советалы Данияр</b> — талаптар мен тест жоспарын құрастырды, API-ді қолмен тексеріп, ақауларды тіркеді, қорытынды талдау жасады.</p>
+      </div>
+      <div class="card">
+        <h3>Іске қосу нұсқаулығы</h3>
+        <pre class="mono code-snippet"># Вариант 1 — Vercel (статикалық, баптау қажет емес)
+# репозиторийді импорттап, deploy басу жеткілікті
+
+# Вариант 2 — жергілікті
+npx serve .          # немесе
+python3 -m http.server 8080
+# http://localhost:8080 ашыңыз (Service Worker үшін http(s) қажет)</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">RESTLab · Бағдарламалық қамтамасыз етуді тестілеу технологиясы · 4-тақырып: REST API тестілеу · 2025</div>
+</footer>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
